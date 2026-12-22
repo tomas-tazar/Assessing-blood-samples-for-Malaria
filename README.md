@@ -8,13 +8,23 @@
 ## Introduction
 
 The purpose of this project was to develop a software solution capable of **classifying**,**segmenting** and **evaluating** red blood cells within at-risk patients. Combining the power of machine learning-based classification and computer vision-based segmentation, we provide an end-to-end solution which is able to successfully identify parasitized and uninfected cells within a 
-blood smear image. The system provides a **high level of accuracy & precision** in its predictions, which are then used to **diagnose** and **treat** malaria patients.
+blood smear image. The system provides a **high level of accuracy & precision** in its predictions, which could support the **diagnosis** of malaria.
 
 ## Classification
 
 This project utilizes Keras (**Sequential** & **Sequential with Spatial Attention**) and **state-of-the-art VGG16** (**Large-Scale Image Recognition Convolutional Network**) models which have been trained on a database of parasitized and uninfected NIH (National Institute of Health) cells. The dataset has been pre-processed into appropriate compatibility for model training. 
 
-The models were all able to reach a high level of training accuracy, the **Sequential model** scored the highest training accuracy of **0.95** and an prediction f-score of **1**. All models were able to reach a high precision, recall and f-score respectively. These models were then saved for later use within the end-to-end system, where they provide infection status predictions of segmented contours. 
+All three models learned to separate parasitized from uninfected cells well. The best one, the **Sequential model with Spatial Attention**, reached about **95% accuracy on validation images** that were held back during training.
+
+| Model | Accuracy | Precision | Recall | F-score |
+| --- | --- | --- | --- | --- |
+| Sequential with Spatial Attention | 0.981 | 0.980 | 0.958 | 0.97 |
+| Sequential | 0.951 | 0.940 | 0.965 | 0.95 |
+| VGG16 | 0.926 | 0.985 | 0.903 | 0.94 |
+
+The table shows the evaluation results from the final report, with each F-score recalculated from precision and recall. The report lists an F-score of 1 for the Spatial Attention model, but that value came from only the last batch of 32 images. The dataset was also reshuffled between training and evaluation, so some evaluation images may have been used in training. This makes the 95% validation accuracy the fairer estimate for new images.
+
+These models were then saved for later use within the end-to-end system, where they provide infection status predictions of segmented contours. 
 
 The saved models can be found within the '*Dependencies/*' folder of the project under '*model_information/models/*'. 
 
